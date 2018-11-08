@@ -18,6 +18,8 @@ GO
 
 **Problema 3 - Erro ao exportar para pdf no reportviewer**
 https://stackoverflow.com/questions/9492677/asp-net-session-has-expired-or-could-not-be-found-because-the-session-session
+
+
 I'm using report viewer 11.0.0; in your web config on system.web section, put the next configuration:
 
 <sessionState timeout ="120" mode="InProc" cookieless="false" />
