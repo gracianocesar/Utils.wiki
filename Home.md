@@ -15,3 +15,16 @@ JOIN sys.dm_exec_connections AS conn
 
    KILL 51;  
 GO 
+
+**Problema 3 - Erro ao exportar para pdf no reportviewer**
+https://stackoverflow.com/questions/9492677/asp-net-session-has-expired-or-could-not-be-found-because-the-session-session
+I'm using report viewer 11.0.0; in your web config on system.web section, put the next configuration:
+
+<sessionState timeout ="120" mode="InProc" cookieless="false" />
+When you are generating the report (C# code bellow) in the reportviewer object change the KeepSessionAlive property to false and the AsynkRendering property to false, and that's all
+
+        this.rvReporte.KeepSessionAlive = false;
+        this.rvReporte.AsyncRendering = false;
+(rvReporte) is a ReportViewer control located on my asp.net Form This solution work for me, i hope that work for other people.
+
+Regards
